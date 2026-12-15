@@ -48,9 +48,7 @@ Output lands in `slop_out/`: an animated GIF (SLOPvision™) and the map as a `.
 
 ## Fine print
 
-CryoSLOP prints the honest numbers at the end of each run, in small letters, like a responsible company:
-the FSC=0.5 resolution against the model we started from (e.g. ~10 Å for 1,500 particles at SNR 0.05 on a 96³ box), and the actual wall time.
-This is a joke. Please do not put it in a methods section.
+This is a joke. Please do not put it in a methods section. The whole things was AI-vibed with Claude.
 
 ## License
 
