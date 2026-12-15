@@ -21,8 +21,8 @@ a{color:inherit}
 nav{background:var(--ink);color:#fff}
 nav .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;padding-block:14px;flex-wrap:wrap}
 nav b{font-family:"Archivo Black";font-size:20px}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{text-decoration:none;opacity:.85}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav .links a{text-decoration:none;opacity:.85;display:inline-flex;align-items:center;min-height:40px;line-height:1}
 .hero{background:var(--pink);color:var(--ink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:48px 56px}
 .hero p.lead{font-size:21px;max-width:30ch;font-weight:600}
@@ -45,7 +45,7 @@ section{padding:64px 0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:28px}
 .steps div{border-top:6px solid var(--pink);padding-top:14px}
 .steps p{color:var(--mute);margin:0}
-.ghb{background:var(--lime);color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:600;opacity:1!important}
+.ghb{background:var(--lime);color:var(--ink);padding:0 16px;border-radius:999px;font-weight:600;opacity:1!important}
 .ghbig{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:var(--lime);font:400 18px "Archivo Black";text-decoration:none;padding:12px 22px;border-radius:999px;min-height:48px}
 .ghb:focus-visible,.ghbig:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .bench{background:var(--lime);color:var(--ink)}
