@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "docs" / "index.html"
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "cryoslop_hero.mp4"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "cryoslop_hero.mp4"
 FPS, SECONDS, WIDTH = 30, 12, 640  # the page loops every 12 s (9 s build-up + 3 s hold)
 
 # Take control of the page's clock so every frame is exactly 1/FPS apart.

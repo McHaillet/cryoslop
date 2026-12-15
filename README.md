@@ -16,8 +16,6 @@ It doesn't use any existing pipeline. It doesn't even use the existing data.
 
 ![SLOPvision](docs/cryoslop_spa.gif)
 
-The landing page's hero animation is also available as a video: [docs/cryoslop_hero.mp4](docs/cryoslop_hero.mp4) (re-record it with `scripts/record_hero.py`).
-
 ## Benchmarks
 
 Validated on **EMPIAR-10061** (*E. coli* β-galactosidase). Not apoferritin. Not a ribosome. We have standards.

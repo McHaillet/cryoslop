@@ -3,3 +3,4 @@ __pycache__/
 *.egg-info/
 .cryoslop_cache/
 slop_out/
+*.mp4
