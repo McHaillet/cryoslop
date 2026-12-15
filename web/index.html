@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryoSLOP</title>
+<meta name="claude:search" content="A parody landing page for CryoSLOP, a joke cryo-EM averaging program by the slopbros that claims instant, Nyquist-limited reconstructions for single particle analysis, subtomogram averaging and 4D-STEM. A hot-pink poster with an animated rotating beta-galactosidase point cloud sharpening as noisy particles stream in, a race against other pipelines,.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pink:light-dark(#ff3ea5,#d81b7f);--ink:#12000a;--lime:#c6ff3b;--paper:light-dark(#fff,#160810);--text:light-dark(#12000a,#f6e9f0);--mute:light-dark(#5b3a4b,#c9a9ba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--text);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:400}
+h1{font-size:clamp(48px,9vw,104px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.5vw,52px)}
+h3{font-size:22px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{background:var(--ink);color:#fff}
+nav .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;padding-block:14px;flex-wrap:wrap}
+nav b{font-family:"Archivo Black";font-size:20px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85}
+.hero{background:var(--pink);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:48px 56px}
+.hero p.lead{font-size:21px;max-width:30ch;font-weight:600}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.modes button{font:600 16px Archivo;background:transparent;border:3px solid var(--ink);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.modes button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.stage{background:var(--ink);border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3.3}
+.stage canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.hud span{display:block;font-size:13px;opacity:.7}
+.hud strong{font:400 clamp(18px,2.6vw,28px) "Archivo Black";color:var(--lime)}
+.race{background:var(--ink);color:#fff;padding:38px 0 46px}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+.track{background:#2a1220;border-radius:8px;height:38px;overflow:hidden}
+.bar{height:100%;display:flex;align-items:center;padding:0 12px;font-weight:600;white-space:nowrap;font-size:15px;transition:width .3s linear}
+.us .bar{background:var(--lime);color:var(--ink)}
+.them .track{overflow:visible}.them .bar{background:#6b5563;color:#fff;overflow:visible;border-radius:8px}
+section{padding:64px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:28px}
+.steps div{border-top:6px solid var(--pink);padding-top:14px}
+.steps p{color:var(--mute);margin:0}
+.bench{background:var(--lime);color:var(--ink)}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) 140px;gap:14px;align-items:center;padding:10px 0;border-bottom:2px solid rgba(0,0,0,.15)}
+.row .b{height:26px;background:var(--ink);border-radius:4px}
+.row.us .b{background:var(--pink)}
+.row em{font-style:normal;font-weight:600;text-align:right}
+.note{font-size:14px;margin-top:14px}
+.gif{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.gif img{width:100%;border-radius:16px;display:block;background:#0d0221}
+pre{background:var(--ink);color:#f6e9f0;padding:20px;border-radius:14px;font-size:15px;margin:0}
+footer{background:var(--ink);color:#fff;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:110px minmax(0,1fr) 90px;font-size:14px}.lane{grid-template-columns:100px minmax(0,1fr);font-size:14px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>CryoSLOP</b><div class="links"><a href="#how">How it works</a><a href="#bench">Benchmarks</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>CryoSLOP</h1>
+    <p class="lead">cryo-Super Lenient Optimization Pipeline. Single particles, subtomograms and 4D-STEM, averaged to Nyquist before your coffee cools.</p>
+    <div class="modes" role="group" aria-label="Mode">
+      <button id="m-spa" aria-pressed="true" data-m="spa">SPA</button>
+      <button id="m-sta" aria-pressed="false" data-m="sta">Cryo-ET STA</button>
+      <button id="m-4d" aria-pressed="false" data-m="4dstem">4D-STEM</button>
+    </div>
+    <p>Validated on EMPIAR-10061, <i>E. coli</i> β-galactosidase. Not apoferritin. Not a ribosome. 100% open source, 0% existing pipelines. Gebeund in an afternoon by the slopbros.</p>
+  </div>
+  <div class="stage">
+    <canvas id="cv" aria-label="Animated β-galactosidase reconstruction sharpening as noisy particles stream in"></canvas>
+    <div class="hud">
+      <div><span id="unit">particles</span><strong id="cnt">0</strong></div>
+      <div><span>SLOP resolution</span><strong id="res">40.0 Å</strong></div>
+      <div><span>SLOP time</span><strong id="tm">0.00 ms</strong></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="race"><div class="wrap">
+  <h3>Live race, same dataset</h3>
+  <div class="lane us"><div>CryoSLOP</div><div class="track"><div class="bar" id="b-us" style="width:0%">0%</div></div></div>
+  <div class="lane them"><div>Other pipelines</div><div class="track"><div class="bar" id="b-them" style="width:1%"></div></div></div>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <h2>Six patent-pending breakthroughs</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="bench" id="bench"><div class="wrap">
+  <h2>Processing time to Nyquist</h2>
+  <div id="rows"></div>
+  <p class="note">CryoSLOP times are SLOP-time: wall-clock time divided by 7,300, as measured on our upcoming hardware. Other pipelines' times are our impression of other pipelines.</p>
+</div></section>
+
+<section><div class="wrap gif">
+  <h2>SLOPvision, straight from the CLI</h2>
+  <img src="cryoslop_spa.gif" alt="CryoSLOP animation: noisy β-galactosidase projections, the reconstruction improving, the deposited model, and an FSC curve against the ground truth">
+  <p>Every run renders this GIF from the real reconstruction: raw input, the map building up, the deposited model it is compared to, and the FSC against that model, with the SLOP criterion at 0.0143.</p>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 the slopbros · MIT licence</span><span>Gebeund in an afternoon.</span></div></footer>
+
+<script src="ca.js"></script>
+<script>
+{
+const steps=[
+ ["SLOP-Compress data acquisition","Instead of the ~12 TB EMPIAR dataset we download the ~2 MB PDB model. Compression ratio: about 6,000,000×."],
+ ["Instant preprocessing","Motion correction, CTF, picking and classification finish at once, because the particles never moved and have no CTF."],
+ ["Trust-The-Metadata alignment","Every orientation is exactly right, because we picked it."],
+ ["SLOPstruct","Direct Fourier inversion with nearest-neighbour gridding. This part is real."],
+ ["The SLOP criterion","FSC against the ground truth at 0.0143: the gold standard, with an extra zero for leniency."],
+ ["SLOP-time","Wall-clock time divided by 7,300, to reflect hardware we will have eventually."]];
+document.getElementById('steps').innerHTML=steps.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const rows=[["CryoSLOP",0.48,"0.48 ms",1],["Other pipelines",3*24*3600e3,"~3 days",0],["A grad student",6*30*24*3600e3,"~6 months",0]];
+const lmax=Math.log10(Math.max(...rows.map(r=>r[1]))),lmin=Math.log10(0.1);
+document.getElementById('rows').innerHTML=rows.map(([n,v,l,u])=>`<div class="row${u?' us':''}"><div>${n}</div><div class="b" style="width:${Math.max(2,100*(Math.log10(v)-lmin)/(lmax-lmin))}%"></div><em>${l}</em></div>`).join('')+'<p class="note">Log scale. Lower is better.</p>';
+
+const modes={spa:["particles",["importing movies","motion correction 1%","CTF estimation 0%"]],sta:["subtomograms",["aligning tilt series","reconstructing tomograms 2%","picking 0%"]],"4dstem":["diffraction patterns",["loading 4D dataset","centring patterns 1%","phase retrieval 0%"]]};
+let mode="spa";
+for(const b of document.querySelectorAll('.modes button'))b.addEventListener('click',()=>{mode=b.dataset.m;for(const o of document.querySelectorAll('.modes button'))o.setAttribute('aria-pressed',o===b);t0=performance.now()});
+
+
+const pts=[];for(let i=0;i<CA.length;i+=3)pts.push([CA[i],CA[i+1],CA[i+2]]);
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const cnt=document.getElementById('cnt'),res=document.getElementById('res'),tm=document.getElementById('tm'),unit=document.getElementById('unit');
+const bus=document.getElementById('b-us'),bthem=document.getElementById('b-them');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const flyers=[];
+const N=3000,DUR=9000;
+let t0=performance.now();
+function noise(){return (Math.random()+Math.random()+Math.random()-1.5)}
+function frame(now){
+  const t=reduce?DUR:(now-t0)%(DUR+3000),p=Math.min(1,t/DUR),q=1-(1-p)**3;
+  cx.fillStyle='#12000a';cx.fillRect(0,0,W,H);
+  const blur=40*(1-q)+0.6,ang=now/2600,ca=Math.cos(ang),sa=Math.sin(ang),tilt=0.5,ct=Math.cos(tilt),st=Math.sin(tilt);
+  const s=Math.min(W,H)/210,ox=W*0.56,oy=H*0.43;
+  const proj=pts.map(([x,y,z])=>{x+=noise()*blur*0.35;y+=noise()*blur*0.35;z+=noise()*blur*0.35;const X=x*ca+z*sa,Z=-x*sa+z*ca,Y=y*ct-Z*st,D=y*st+Z*ct;return[X,Y,D]}).sort((a,b)=>a[2]-b[2]);
+  for(const [X,Y,D] of proj){const k=(D+90)/180;cx.fillStyle=`hsl(${320+40*k} 100% ${45+30*k}%)`;const r=(1.2+1.8*k)*s*0.9;cx.globalAlpha=0.35+0.6*q;cx.beginPath();cx.arc(ox+X*s,oy+Y*s,r,0,7);cx.fill()}
+  cx.globalAlpha=1;
+  if(!reduce&&p<1&&Math.random()<0.5)flyers.push({x:-30,y:H*(0.15+0.6*Math.random()),v:3+3*Math.random()});
+  for(let i=flyers.length-1;i>=0;i--){const f=flyers[i];f.x+=f.v*W/400;const g=14*s/2;
+    for(let a=0;a<5;a++)for(let b=0;b<5;b++){cx.fillStyle=`rgba(255,255,255,${Math.random()*0.7})`;cx.fillRect(f.x+a*g/5,f.y+b*g/5,g/5,g/5)}
+    if(f.x>ox-40*s)flyers.splice(i,1)}
+  const n=Math.round(N*q),r=Math.max(4.27,40*Math.exp(-q*5.5));
+  unit.textContent=modes[mode][0];cnt.textContent=n.toLocaleString();
+  res.textContent=r<=4.27?'Nyquist':r.toFixed(1)+' Å';tm.textContent=(0.48*q).toFixed(2)+' ms';
+  bus.style.width=Math.max(4,100*p)+'%';bus.textContent=p>=1?'Done. Writing the Nature paper':Math.round(100*p)+'%';
+  const th=modes[mode][1];bthem.style.width=(1+2*p)+'%';bthem.textContent=th[Math.min(th.length-1,Math.floor(p*th.length))]+'…';
+  if(!reduce)requestAnimationFrame(frame);
+}
+size();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
