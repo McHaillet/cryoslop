@@ -99,6 +99,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Processing time to Nyquist</h2>
   <div id="rows"></div>
   <p class="note">CryoSLOP times are SLOP-time: wall-clock time divided by 7,300, as measured on our upcoming hardware. Other pipelines' times are our impression of other pipelines.</p>
+  <h2 style="margin-top:40px">MegaSlops used</h2>
+  <div id="slops"></div>
 </div></section>
 
 <section><div class="wrap gif">
@@ -121,9 +123,9 @@ const steps=[
  ["SLOP-time","Wall-clock time divided by 7,300, to reflect hardware we will have eventually."]];
 document.getElementById('steps').innerHTML=steps.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
 
-const rows=[["CryoSLOP",0.48,"0.48 ms",1],["Other pipelines",3*24*3600e3,"~3 days",0],["A grad student",6*30*24*3600e3,"~6 months",0]];
-const lmax=Math.log10(Math.max(...rows.map(r=>r[1]))),lmin=Math.log10(0.1);
-document.getElementById('rows').innerHTML=rows.map(([n,v,l,u])=>`<div class="row${u?' us':''}"><div>${n}</div><div class="b" style="width:${Math.max(2,100*(Math.log10(v)-lmin)/(lmax-lmin))}%"></div><em>${l}</em></div>`).join('')+'<p class="note">Log scale. Lower is better.</p>';
+const bars=(id,rows,lo,note)=>{const hi=Math.log10(Math.max(...rows.map(r=>r[1]))),l=Math.log10(lo);document.getElementById(id).innerHTML=rows.map(([n,v,t,u])=>`<div class="row${u?' us':''}"><div>${n}</div><div class="b" style="width:${Math.max(2,100*(Math.log10(v)-l)/(hi-l))}%"></div><em>${t}</em></div>`).join('')+`<p class="note">${note}</p>`};
+bars('rows',[["CryoSLOP",0.48,"0.48 ms",1],["Other pipelines",3*24*3600e3,"~3 days",0],["A grad student",6*30*24*3600e3,"~6 months",0]],0.1,'Log scale. Lower is better.');
+bars('slops',[["CryoSLOP",9001,"9,001",1],["Other pipelines",0.4,"0.4",0],["A grad student",12,"12",0]],0.1,'Log scale. Higher is better. One MegaSlop is a million lenient operations.');
 
 const modes={spa:["particles",["importing movies","motion correction 1%","CTF estimation 0%"]],sta:["subtomograms",["aligning tilt series","reconstructing tomograms 2%","picking 0%"]],"4dstem":["diffraction patterns",["loading 4D dataset","centring patterns 1%","phase retrieval 0%"]]};
 let mode="spa";
