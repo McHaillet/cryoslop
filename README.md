@@ -39,7 +39,7 @@ Output lands in `slop_out/`: an animated GIF (SLOPvision™) and the map as a `.
 
 ## How it works (patent pending)
 
-1. **SLOP-Compress™ data acquisition.** If the dataset is an EMPIAR entry, the data download is skipped (processing from raw movies not implemented) and we fall back to downloading the deposited PDB model (~2 MB). Compression ratio: about 6,000,000×.
+1. **SLOP-Compress™ data acquisition.** If the dataset is an EMPIAR entry, the data download is skipped (processing from raw movies not implemented) and we fall back to downloading the PDB model deposited with it (EMPIAR → EMDB → PDB, looked up live; ~2 MB). Any EMPIAR entry with a model works, except apoferritin and ribosomes, which are refused. Compression ratio: about 6,000,000×.
 2. **Preprocessing.** Motion correction, CTF estimation, picking, classification, tilt-series alignment, missing-wedge compensation and phase retrieval all finish instantly, because the data has no motion, no CTF, no junk, no wedge and no phase problem.
 3. **Trust-The-Metadata™ alignment.** Every particle's orientation is exactly right, because we chose it.
 4. **SLOPstruct™.** Direct Fourier inversion (Fourier slice theorem, nearest-neighbour gridding, Wiener-ish weighting) in about 100 lines of NumPy. This part is real.

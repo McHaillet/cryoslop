@@ -8,31 +8,24 @@ from pathlib import Path
 
 import numpy as np
 
-from . import __version__, hype, pdb, simulate
+from . import __version__, empiar, hype, pdb, simulate
 from .reconstruct import FourierSlopper, fsc, resolution_at
-
-# A typical EMPIAR dataset. Not apoferritin. Not a ribosome. We have standards.
-DATASETS = {
-    "EMPIAR-10061": ("5A1A", "E. coli beta-galactosidase (the one with the 2.2 A paper)", "~12 TB"),
-    "EMPIAR-10288": ("6NBD", "cannabinoid receptor 1 - G protein complex", "~4 TB"),
-    "EMPIAR-10025": ("5A63", "gamma-secretase", "~2 TB"),
-}
-
 
 def run(args: argparse.Namespace) -> None:
     rng = np.random.default_rng(args.seed)
     mode_name, unit, _ = hype.MODES[args.mode]
-    pdb_id, desc, size = DATASETS[args.dataset]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
     hype.say(hype.BANNER.format(version=__version__))
     hype.say(f"  mode     : {mode_name}")
-    hype.say(f"  dataset  : {args.dataset}  ({desc})")
     t_all = time.perf_counter()
 
-    hype.say(f"\n[1/4] Acquiring {args.dataset} ({size}) ...")
-    if args.dataset.startswith("EMPIAR-"):
+    if args.dataset.upper().startswith("EMPIAR-"):
+        # Look up the EMDB map(s) this EMPIAR entry belongs to, and the PDB model fitted in them.
+        desc, size, pdb_id = empiar.resolve(args.dataset)
+        hype.say(f"  dataset  : {args.dataset}  ({desc})")
+        hype.say(f"\n[1/4] Acquiring {args.dataset} ({size}) ...")
         # Skip data download (processing from raw movies not implemented).
         # Fall back to the deposited PDB model and simulate the data from it.
         hype.say("      EMPIAR dataset -> skip data download (processing from raw movies not implemented)")
@@ -41,7 +34,11 @@ def run(args: argparse.Namespace) -> None:
     else:
         raise NotImplementedError("Only EMPIAR datasets are supported (and then only their PDB models).")
     hype.say(f"      done. Downloaded {path.stat().st_size / 1e6:.1f} MB instead of {size}.")
-    hype.say(f"      (SLOP-Compress(TM) ratio: ~{6e6 / max(path.stat().st_size / 1e6, 1e-3):,.0f}x. Lossless, probably.)")
+    units = {"KB": 1e-3, "MB": 1, "GB": 1e3, "TB": 1e6, "PB": 1e9}
+    num, _, unit = size.partition(" ")
+    if unit.upper() in units and num.replace(".", "", 1).isdigit():
+        ratio = float(num) * units[unit.upper()] / max(path.stat().st_size / 1e6, 1e-3)
+        hype.say(f"      (SLOP-Compress(TM) ratio: ~{ratio:,.0f}x. Lossless, probably.)")
     xyz, z = pdb.load_atoms(path)
 
     n = args.box
@@ -101,7 +98,8 @@ def run(args: argparse.Namespace) -> None:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="cryoslop", description="cryo-Super Lenient Optimization Pipeline, by the slopbros")
     ap.add_argument("mode", choices=list(hype.MODES), help="spa | sta | 4dstem (they are all the same, that's the revolution)")
-    ap.add_argument("--dataset", default="EMPIAR-10061", choices=list(DATASETS))
+    ap.add_argument("--dataset", default="EMPIAR-10061",
+                    help="any EMPIAR entry with a deposited PDB model (default: EMPIAR-10061, beta-galactosidase)")
     ap.add_argument("-n", type=int, default=3000, help="number of particles/subtomograms/patterns")
     ap.add_argument("--box", type=int, default=96)
     ap.add_argument("--apix", type=float, default=None, help="pixel size in A (default: fit the molecule)")
