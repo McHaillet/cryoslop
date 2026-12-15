@@ -2,6 +2,8 @@
 
 **cryo-Super Lenient Optimization Pipeline** · gebeund in an afternoon by the slopbros
 
+**Website: https://mchaillet.github.io/cryoslop/**
+
 > One pipeline. Three modalities. Zero existing code. Resolution limited only by Nyquist (a hardware problem, not ours).
 
 CryoSLOP is the newest revolutionary, 100% open-source software for:
@@ -37,7 +39,7 @@ Output lands in `slop_out/`: an animated GIF (SLOPvision™) and the map as a `.
 
 ## How it works (patent pending)
 
-1. **SLOP-Compress™ data acquisition.** Instead of downloading the ~12 TB EMPIAR dataset, we download the deposited PDB model (~2 MB). Compression ratio: about 6,000,000×.
+1. **SLOP-Compress™ data acquisition.** If the dataset is an EMPIAR entry, the data download is skipped (processing from raw movies not implemented) and we fall back to downloading the deposited PDB model (~2 MB). Compression ratio: about 6,000,000×.
 2. **Preprocessing.** Motion correction, CTF estimation, picking, classification, tilt-series alignment, missing-wedge compensation and phase retrieval all finish instantly, because the data has no motion, no CTF, no junk, no wedge and no phase problem.
 3. **Trust-The-Metadata™ alignment.** Every particle's orientation is exactly right, because we chose it.
 4. **SLOPstruct™.** Direct Fourier inversion (Fourier slice theorem, nearest-neighbour gridding, Wiener-ish weighting) in about 100 lines of NumPy. This part is real.

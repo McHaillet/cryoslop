@@ -31,8 +31,15 @@ def run(args: argparse.Namespace) -> None:
     hype.say(f"  dataset  : {args.dataset}  ({desc})")
     t_all = time.perf_counter()
 
-    hype.say(f"\n[1/4] Downloading {args.dataset} ({size}) ...")
-    path = pdb.fetch(pdb_id)
+    hype.say(f"\n[1/4] Acquiring {args.dataset} ({size}) ...")
+    if args.dataset.startswith("EMPIAR-"):
+        # Skip data download (processing from raw movies not implemented).
+        # Fall back to the deposited PDB model and simulate the data from it.
+        hype.say("      EMPIAR dataset -> skip data download (processing from raw movies not implemented)")
+        hype.say(f"      falling back to PDB {pdb_id} ...")
+        path = pdb.fetch(pdb_id)
+    else:
+        raise NotImplementedError("Only EMPIAR datasets are supported (and then only their PDB models).")
     hype.say(f"      done. Downloaded {path.stat().st_size / 1e6:.1f} MB instead of {size}.")
     hype.say(f"      (SLOP-Compress(TM) ratio: ~{6e6 / max(path.stat().st_size / 1e6, 1e-3):,.0f}x. Lossless, probably.)")
     xyz, z = pdb.load_atoms(path)
